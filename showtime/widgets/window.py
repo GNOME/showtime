@@ -100,6 +100,8 @@ class Window(Adw.ApplicationWindow):
     header_start: Gtk.Box = Gtk.Template.Child()
     header_end: Gtk.Box = Gtk.Template.Child()
     video_primary_menu_button: Gtk.MenuButton = Gtk.Template.Child()
+    window_controls_start: Adw.WindowControls = Gtk.Template.Child()
+    window_controls_end: Adw.WindowControls = Gtk.Template.Child()
 
     shade: Adw.Bin = Gtk.Template.Child()
     toolbar_clamp: Adw.Clamp = Gtk.Template.Child()
@@ -278,6 +280,12 @@ class Window(Adw.ApplicationWindow):
             widget.set_direction(Gtk.TextDirection.LTR)
 
         self._create_actions()
+
+        self.connect("notify::fullscreened", self._on_fullscreened)
+
+    def _on_fullscreened(self, *_args) -> None:
+        self.window_controls_start.set_visible(not self.props.fullscreened)
+        self.window_controls_end.set_visible(not self.props.fullscreened)
 
     def do_size_allocate(self, width: int, height: int, baseline: int) -> None:
         """Call to set the allocation, if the widget does not have a layout manager."""
