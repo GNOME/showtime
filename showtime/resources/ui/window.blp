@@ -131,6 +131,10 @@ template $Window: Adw.ApplicationWindow {
                 margin-bottom: 12;
 
                 Box controls_box {
+                  styles [
+                    "overlaid-group",
+                  ]
+
                   hexpand: true;
                   vexpand: true;
                   halign: center;
@@ -192,6 +196,10 @@ template $Window: Adw.ApplicationWindow {
                 }
 
                 Box bottom_overlay_box {
+                  styles [
+                    "overlaid-group",
+                  ]
+
                   orientation: vertical;
 
                   Box {
@@ -296,6 +304,10 @@ template $Window: Adw.ApplicationWindow {
               height-request: 1;
 
               child: Box restore_box {
+                styles [
+                  "overlaid-group",
+                ]
+
                 halign: center;
                 valign: center;
                 spacing: 9;
@@ -425,6 +437,10 @@ template $Window: Adw.ApplicationWindow {
               halign: start;
 
               child: Box header_start {
+                styles [
+                  "overlaid-group",
+                ]
+
                 margin-top: 6;
                 margin-bottom: 3;
                 margin-start: 6;
@@ -465,6 +481,10 @@ template $Window: Adw.ApplicationWindow {
               halign: end;
 
               child: Box header_end {
+                styles [
+                  "overlaid-group",
+                ]
+
                 margin-top: 6;
                 margin-bottom: 3;
                 margin-end: 6;

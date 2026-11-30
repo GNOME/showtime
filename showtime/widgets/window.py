@@ -75,7 +75,7 @@ SCALE_MULT = 500
 MINUTE_IN_NS = 6e10
 
 
-@Gtk.Template.from_resource(f"{PREFIX}/gtk/window.ui")
+@Gtk.Template.from_resource(f"{PREFIX}/window.ui")
 class Window(Adw.ApplicationWindow):
     """The main application window."""
 

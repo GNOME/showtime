@@ -11,7 +11,7 @@ HIGH_VOLUME = 0.7
 MEDIUM_VOLUME = 0.3
 
 
-@Gtk.Template.from_resource(f"{PREFIX}/gtk/sound-options.ui")
+@Gtk.Template.from_resource(f"{PREFIX}/sound-options.ui")
 class SoundOptions(Adw.Bin):
     """A bin containing the volume menu button and its popover."""
 

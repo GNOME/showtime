@@ -19,7 +19,7 @@ from showtime import PREFIX, state_settings
 from showtime.utils import lookup_action
 
 
-@Gtk.Template.from_resource(f"{PREFIX}/gtk/options.ui")
+@Gtk.Template.from_resource(f"{PREFIX}/options.ui")
 class Options(Adw.Bin):
     """A bin containing the options menu button and its popover."""
 
