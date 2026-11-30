@@ -1,33 +1,4 @@
-blueprints = custom_target(
-    'blueprints',
-    input: files(
-        'gtk/options.blp',
-        'gtk/shortcuts-dialog.blp',
-        'gtk/sound-options.blp',
-        'gtk/window.blp',
-    ),
-    output: '.',
-    command: [
-        find_program('blueprint-compiler'),
-        'batch-compile',
-        '@OUTPUT@',
-        '@CURRENT_SOURCE_DIR@',
-        '@INPUT@',
-    ],
-)
-
-gnome.compile_resources(
-    'showtime',
-    configure_file(
-        input: 'showtime.gresource.xml.in',
-        output: 'showtime.gresource.xml',
-        configuration: conf,
-    ),
-    gresource_bundle: true,
-    install: true,
-    install_dir: pkgdatadir,
-    dependencies: blueprints,
-)
+subdir('resources')
 
 configure_file(
     input: 'showtime.in',
