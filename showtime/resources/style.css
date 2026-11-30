@@ -46,7 +46,6 @@ scale.highlighted slider {
   transition: transform 0.2s;
 }
 
-/* Strong Shadow */
 image.overlaid,
 label.overlaid,
 spinner.overlaid,
@@ -55,28 +54,22 @@ button.overlaid > label,
 menubutton.overlaid > button > box > image,
 menubutton.overlaid > button > box > arrow,
 menubutton.overlaid > button > box > label,
-windowcontrols.overlaid > button > image {
-  color: white;
-  filter: drop-shadow(0 0 1px alpha(black, 0.4))
-    drop-shadow(0 0 3px alpha(black, 0.1))
-    drop-shadow(0 0 9px alpha(black, 0.3));
-}
-
-#play-button > image {
-  filter: drop-shadow(0 0 1px alpha(black, 0.5))
-    drop-shadow(0 0 3px alpha(black, 0.1))
-    drop-shadow(0 0 6px alpha(black, 0.2));
-}
-
-#backwards-button > image,
-#forwards-button > image {
-  filter: drop-shadow(0 0 1px alpha(black, 0.5))
-    drop-shadow(0 0 6px alpha(black, 0.4));
-}
-
+windowcontrols.overlaid > button > image,
 scale.overlaid {
   color: white;
-  filter: drop-shadow(0 0 6px alpha(black, 0.3));
+}
+
+/* Blurs are expensive: draw a single shadow per group of controls and
+ * non-blurred shadows on individual widgets for crispy edges. */
+.overlaid-group {
+  filter: drop-shadow(0 0 4px alpha(black, 0.4));
+}
+.overlaid-group image,
+.overlaid-group arrow {
+  -gtk-icon-shadow: 0 1px 0 alpha(black, 0.4);
+}
+.overlaid-group label {
+  text-shadow: 0 1px 0 alpha(black, 0.4);
 }
 
 scale.overlaid trough highlight,
