@@ -16,7 +16,7 @@ i18n = import('i18n')
 gnome = import('gnome')
 python = import('python')
 
-py_installation = python.find_installation('python3')
+py_installation = python.find_installation()
 
 script = '''
 import gi
