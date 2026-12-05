@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: showtime gnome-50\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/showtime/-/issues\n"
 "POT-Creation-Date: 2026-11-21 17:44+0000\n"
-"PO-Revision-Date: 2026-12-01 12:04+0000\n"
+"PO-Revision-Date: 2026-12-04 17:45+0000\n"
 "Last-Translator: Xavi Ivars <xavi.ivars@gmail.com>\n"
 "Language-Team: Catalan (Valencian) <Catalan>\n"
 "Language: ca@valencia\n"
@@ -128,7 +128,7 @@ msgstr "Torna-ho a provar"
 
 #: showtime/widgets/window.py:882
 msgid "No plugin available for this media type"
-msgstr "No hi ha cap connector disponible per a aquest tipus de suport"
+msgstr "No hi ha cap connector disponible per a este tipus de suport"
 
 #: showtime/widgets/window.py:890
 msgid "Unable to install the required plugin"
@@ -141,7 +141,7 @@ msgstr "S'està instal·lant…"
 #: showtime/widgets/window.py:901
 #, python-brace-format
 msgid "“{}” codecs are required to play this video"
-msgstr "Es requereixen els còdecs «{}» per a reproduir aquest vídeo"
+msgstr "Es requereixen els còdecs «{}» per a reproduir este vídeo"
 
 #: showtime/widgets/window.py:904
 msgid "Install Plugin"
@@ -150,7 +150,7 @@ msgstr "Instal·la el connector"
 #: showtime/widgets/window.py:910
 #, python-brace-format
 msgid "The “{}” codecs required to play this video could not be found"
-msgstr "No s'han trobat els còdecs «{}» necessaris per a reproduir aquest vídeo"
+msgstr "No s'han trobat els còdecs «{}» necessaris per a reproduir este vídeo"
 
 #: showtime/widgets/window.py:920
 msgid "Try Anyway"
