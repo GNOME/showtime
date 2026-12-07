@@ -551,8 +551,6 @@ class Window(Adw.ApplicationWindow):
             logger.debug("Resized window to %ix%i", nat_width, nat_height)
 
     def _setup_pipeline_source(self, *_args) -> None:
-        self._pipeline_connection.disconnect()
-
         if not (pos := self._get_previous_play_position()):
             if self._autoplay:
                 self.unpause()
