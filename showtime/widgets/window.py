@@ -134,6 +134,7 @@ class Window(Adw.ApplicationWindow):
 
     _playback_state: PlaybackState | None = None
     _playing_gfile: Gio.File | None = None
+    _autoplay: bool = True
 
     _last_reveal: float = 0.0
 
@@ -148,6 +149,11 @@ class Window(Adw.ApplicationWindow):
             self._playback_state = PlaybackState()
 
         return self._playback_state
+
+    @property
+    def has_video(self) -> bool:
+        """Whether a video has been opened in this window."""
+        return self._playing_gfile is not None
 
     def set_rate(self, rate: float) -> None:
         """Set the playback rate."""
@@ -280,13 +286,14 @@ class Window(Adw.ApplicationWindow):
         self.sink.props.window_width = self.get_width() * self.props.scale_factor  # pyright: ignore[reportAttributeAccessIssue]
         self.sink.props.window_height = self.get_height() * self.props.scale_factor  # pyright: ignore[reportAttributeAccessIssue]
 
-    def play_video(self, gfile: Gio.File) -> None:
+    def play_video(self, gfile: Gio.File, autoplay: bool = True) -> None:
         """Start playing the given `GFile`."""
         if not (app := self.props.application):
             return
 
         app.save_play_position(self)  # pyright: ignore[reportAttributeAccessIssue]
 
+        self._autoplay = autoplay
         self._playing_gfile = gfile
 
         try:
@@ -547,12 +554,14 @@ class Window(Adw.ApplicationWindow):
         self._pipeline_connection.disconnect()
 
         if not (pos := self._get_previous_play_position()):
-            self.unpause()
+            if self._autoplay:
+                self.unpause()
             logger.debug("No previous play position")
             return
 
         if pos < MINUTE_IN_NS:
-            self.unpause()
+            if self._autoplay:
+                self.unpause()
             logger.debug("Previous play position before 60s")
             return
 

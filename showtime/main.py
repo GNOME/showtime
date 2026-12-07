@@ -119,7 +119,7 @@ class Application(Adw.Application):
         self._create_action("new-window", lambda *_: self.activate(), ("<primary>n",))
         self._create_action("quit", lambda *_: self.quit(), ("<primary>q",))
 
-    def do_activate(self, gfile: Gio.File | None = None) -> None:
+    def do_activate(self, gfile: Gio.File | None = None, autoplay: bool = True) -> None:
         """Create a new window, set up MPRIS."""
         win = Window(
             application=self,  # pyright: ignore[reportAttributeAccessIssue]
@@ -128,7 +128,7 @@ class Application(Adw.Application):
         state_settings.bind("is-maximized", win, "maximized", Gio.SettingsBindFlags.SET)
 
         if gfile:
-            win.play_video(gfile)
+            win.play_video(gfile, autoplay)
 
             tries = 0
 
@@ -152,8 +152,16 @@ class Application(Adw.Application):
 
     def do_open(self, gfiles: Sequence[Gio.File], _n_files: int, _hint: str) -> None:  # pyright: ignore[reportIncompatibleMethodOverride]
         """Open the given files."""
+        is_single_file = len(gfiles) == 1
+        win = self.win
+
+        if is_single_file and win and not win.has_video:
+            win.play_video(gfiles[0])
+            win.present()
+            return
+
         for gfile in gfiles:
-            self.do_activate(gfile)
+            self.do_activate(gfile, is_single_file)
 
     def _create_action(
         self,
