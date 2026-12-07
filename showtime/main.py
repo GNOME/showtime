@@ -49,15 +49,6 @@ class Application(Adw.Application):
         logger.debug("Python version: %s", sys.version)
         logger.debug("GStreamer version: %s", ".".join(str(v) for v in Gst.version()))
 
-        new_window = GLib.OptionEntry()
-        new_window.long_name = "new-window"
-        new_window.short_name = ord("n")
-        new_window.flags = int(GLib.OptionFlags.NONE)
-        new_window.arg = int(GLib.OptionArg.NONE)  # pyright: ignore[reportAttributeAccessIssue]
-        new_window.arg_data = None
-        new_window.description = "Open the app with a new window"
-
-        self.add_main_option_entries((new_window,))
         self.set_option_context_parameter_string("[VIDEO FILES]")
 
         if system == "Darwin" and (settings := Gtk.Settings.get_default()):
@@ -163,28 +154,6 @@ class Application(Adw.Application):
         """Open the given files."""
         for gfile in gfiles:
             self.do_activate(gfile)
-
-    def do_handle_local_options(self, options: GLib.VariantDict) -> int:
-        """Handle local command line arguments."""
-        try:
-            self.register()  # This is so props.is_remote works
-        except GLib.Error as error:
-            logger.warning(
-                "Failed to register application on the D-Bus session bus: %s", error
-            )
-            return -1
-
-        if self.props.is_remote:
-            if options.contains("new-window"):
-                return -1
-
-            logger.warning(
-                "Showtime is already running. "
-                "To open a new window, run the app with --new-window."
-            )
-            return 0
-
-        return -1
 
     def _create_action(
         self,
