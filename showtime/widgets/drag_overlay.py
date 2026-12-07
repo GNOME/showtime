@@ -51,6 +51,7 @@ class DragOverlay(Adw.Bin):
         if not drop_target:
             return
 
+        self.add_controller(drop_target)
         drop_target.connect(
             "notify::current-drop",
             lambda *_: self.revealer.set_reveal_child(
