@@ -126,8 +126,6 @@ template $Window: Adw.ApplicationWindow {
 
               child: Box toolbar_box {
                 orientation: vertical;
-                margin-start: 12;
-                margin-end: 12;
                 margin-bottom: 12;
 
                 Box controls_box {
@@ -203,6 +201,8 @@ template $Window: Adw.ApplicationWindow {
                   orientation: vertical;
 
                   Box {
+                    margin-start: 12;
+                    margin-end: 12;
                     name: "bottom-overlay-box";
                     vexpand: bind controls_box.can-target inverted;
                     valign: end;
@@ -234,6 +234,8 @@ template $Window: Adw.ApplicationWindow {
                   }
 
                   Scale seek_scale {
+                    margin-start: 12;
+                    margin-end: 12;
                     hexpand: true;
                     valign: end;
                     change-value => $_seek();
@@ -255,6 +257,8 @@ template $Window: Adw.ApplicationWindow {
                   }
 
                   Box timestamp_box {
+                    /* No spacing at end to align label in end_timestamp_button with seek_scale */
+                    margin-start: 12;
                     valign: end;
                     margin-bottom: 3;
 
