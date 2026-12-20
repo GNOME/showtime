@@ -31,7 +31,7 @@ windowcontrols.overlaid > button:active > image {
 }
 
 scale.highlighted slider:active {
-  transform: scale(0.9);
+  transform: scale(1.1);
 }
 
 #play-button:active > image {
