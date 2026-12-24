@@ -24,8 +24,25 @@ workflow:
 
 stages:
   - build
+  - review
   - deploy
   - release
+
+style check:
+  image: quay.io/gnome_infrastructure/gnome-build-meta:gnomeos-devel-nightly
+  stage: review
+  script:
+    - build-aux/format.sh
+    - git diff --exit-code | tee style-check.diff
+
+  artifacts:
+    name: 'Style check artifacts'
+    when: on_failure
+    paths:
+      - 'style-check.diff'
+    expire_in: 14 days
+  rules:
+    - if: $CI_COMMIT_BRANCH !~ /^gnome-.*$/
 
 flatpak:
   extends: ".flatpak"
