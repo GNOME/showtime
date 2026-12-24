@@ -202,10 +202,10 @@ def main() -> int:
     logging.basicConfig(
         level=logging.DEBUG if PROFILE == "development" else logging.INFO,
         format="%(levelname)s: %(name)s:%(lineno)d %(message)s",
-        handlers=((
+        handlers=(
             logging.StreamHandler(),
             RotatingFileHandler(log_file, maxBytes=1_000_000),
-        )),
+        ),
     )
 
     showtime.app = Application()
