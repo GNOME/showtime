@@ -1061,13 +1061,13 @@ class Window(Adw.ApplicationWindow):
         self._create_action(
             "decrease-rate",
             lambda *_: self._step_rate(-1),
-            ("bracketleft",),
+            ("bracketleft", "less",),
         )
 
         self._create_action(
             "increase-rate",
             lambda *_: self._step_rate(1),
-            ("bracketright",),
+            ("bracketright", "greater",),
         )
 
         self._create_action(
