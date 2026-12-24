@@ -25,5 +25,5 @@ blueprints = custom_target(
         meson.current_build_dir(),
         '@CURRENT_SOURCE_DIR@',
         '@INPUT@',
-     ],
+    ],
 )
