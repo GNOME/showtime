@@ -37,12 +37,11 @@ class SoundOptions(Adw.Bin):
 
     @Gtk.Template.Callback()
     def _get_volume_icon(self, _obj, mute: bool, volume: float) -> str:
-        return (
-            "audio-volume-muted-symbolic"
-            if mute
-            else "audio-volume-high-symbolic"
-            if volume > HIGH_VOLUME
-            else "audio-volume-medium-symbolic"
-            if volume > MEDIUM_VOLUME
-            else "audio-volume-low-symbolic"
-        )
+        if mute:
+            return "audio-volume-muted-symbolic"
+        elif volume > HIGH_VOLUME:
+            return "audio-volume-high-symbolic"
+        elif volume > MEDIUM_VOLUME:
+            return "audio-volume-medium-symbolic"
+        else:
+            return "audio-volume-low-symbolic"
