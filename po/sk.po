@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: showtime main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/showtime/-/issues\n"
-"POT-Creation-Date: 2026-03-30 13:21+0000\n"
-"PO-Revision-Date: 2026-04-21 11:51+0200\n"
+"POT-Creation-Date: 2026-11-27 12:20+0000\n"
+"PO-Revision-Date: 2026-08-27 20:26+0200\n"
 "Last-Translator: Dušan Kazik <prescott66@gmail.com>\n"
 "Language-Team: Slovak <Slovak>\n"
 "Language: sk\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 1 : (n>=2 && n<=4) ? 2 : 0;\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.9\n"
 
 #: data/org.gnome.Showtime.desktop.in:2
 #: data/org.gnome.Showtime.metainfo.xml.in:6 showtime/gtk/window.blp:37
@@ -53,117 +53,122 @@ msgstr ""
 "viacjazyčné stopy a titulky a snímky obrazovky — všetko, čo potrebujete pre "
 "priamy zážitok zo sledovania."
 
+#: data/org.gnome.Showtime.metainfo.xml.in:18
+msgid "The GNOME Project"
+msgstr "Projekt GNOME"
+
 #: data/org.gnome.Showtime.metainfo.xml.in:37
 msgid "The app playing a video"
 msgstr "Aplikácia prehrávajúca video"
 
 #: data/org.gnome.Showtime.gschema.xml.in:12
 msgid "What to show in the end timestamp position"
-msgstr "Čo zobraziť na pozícii koncového časového údaju"
+msgstr "Čo zobraziť na pozícii koncového časového údaja"
 
 #: data/org.gnome.Showtime.gschema.xml.in:13
 msgid "E.g. total duration of the video or the amount of time remaining"
 msgstr "Napr. celkovú dobu trvania videa alebo zostávajúci čas"
 
-#: showtime/main.py:88
+#: showtime/main.py:82
 msgid "Playing a video"
 msgstr "Prehrávanie videa"
 
-#: showtime/mpris.py:288 showtime/widgets/window.py:1061
+#: showtime/mpris.py:312 showtime/widgets/window.py:1173
 msgid "Unknown Title"
 msgstr "Neznámy názov"
 
 #. Translators: The variable is the number of channels
 #. in an audio track
-#: showtime/widgets/options.py:93
+#: showtime/widgets/options.py:84
+#, python-brace-format
 msgid "Undetermined, {} Channel"
 msgid_plural "Undetermined, {} Channels"
 msgstr[0] "Nerozpoznaný, {} kanálov"
 msgstr[1] "Nerozpoznaný, {} kanál"
 msgstr[2] "Nerozpoznaný, {} kanály"
 
-#: showtime/widgets/options.py:98
+#: showtime/widgets/options.py:89
 msgid "Undetermined"
 msgstr "Nerozpoznaný"
 
-#: showtime/widgets/options.py:111
+#: showtime/widgets/options.py:102
 msgid "No Audio"
 msgstr "Bez zvuku"
 
-#: showtime/widgets/options.py:116
+#: showtime/widgets/options.py:107
 msgid "None"
 msgstr "Žiadne"
 
-#: showtime/widgets/options.py:122
+#: showtime/widgets/options.py:115
 msgid "Undetermined Language"
 msgstr "Nerozpoznaný jazyk"
 
-#: showtime/widgets/options.py:133
+#: showtime/widgets/options.py:128
 msgid "Add Subtitle File…"
 msgstr "Pridať súbor s titulkami…"
 
-#: showtime/widgets/window.py:182 showtime/gtk/window.blp:161
+#: showtime/widgets/window.py:710 showtime/gtk/window.blp:166
 msgid "Play"
 msgstr "Prehrať"
 
-#: showtime/widgets/window.py:182
+#: showtime/widgets/window.py:710
 msgid "Pause"
 msgstr "Pozastaviť"
 
-#: showtime/widgets/window.py:754
+#: showtime/widgets/window.py:842
 msgid "Details copied"
 msgstr "Podrobnosti boli skopírované"
 
-#: showtime/widgets/window.py:756
+#: showtime/widgets/window.py:844
 msgid "Copy Technical Details"
 msgstr "Skopírovať technické podrobnosti"
 
-#: showtime/widgets/window.py:759
+#: showtime/widgets/window.py:847
 msgid "Try Again"
 msgstr "Skúsiť znovu"
 
-#: showtime/widgets/window.py:816
+#: showtime/widgets/window.py:896
 msgid "No plugin available for this media type"
 msgstr "Pre tento typ médií nie je k dispozícii žiadny zásuvný modul"
 
-#: showtime/widgets/window.py:824
+#: showtime/widgets/window.py:904
 msgid "Unable to install the required plugin"
 msgstr "Požadovaný zásuvný modul nie je možné nainštalovať"
 
-#: showtime/widgets/window.py:831
+#: showtime/widgets/window.py:911
 msgid "Installing…"
 msgstr "Inštaluje sa…"
 
-#: showtime/widgets/window.py:835
+#: showtime/widgets/window.py:915
+#, python-brace-format
 msgid "“{}” codecs are required to play this video"
 msgstr "Na prehranie tohto videa sú vyžadované kodeky „{}“"
 
-#: showtime/widgets/window.py:838
+#: showtime/widgets/window.py:918
 msgid "Install Plugin"
 msgstr "Nainštalovať zásuvný modul"
 
-#: showtime/widgets/window.py:844
+#: showtime/widgets/window.py:924
+#, python-brace-format
 msgid "The “{}” codecs required to play this video could not be found"
 msgstr "Nenašli sa kodeky „{}“, ktoré sú potrebné na prehranie tohto videa"
 
-#: showtime/widgets/window.py:854
-#| msgid "Try Again"
+#: showtime/widgets/window.py:934
 msgid "Try Anyway"
 msgstr "Skúsiť aj tak"
 
 #. Translators: Replace this with your name for it to show up in the about dialog
-#: showtime/widgets/window.py:1040
-#| msgid "translator_credits"
+#: showtime/widgets/window.py:1150
 msgid "translator-credits"
 msgstr ""
 "Jose Riha <jose1711@gmail.com>\n"
 "Dušan Kazik <prescott66@gmail.com>"
 
-#: showtime/widgets/window.py:1095
+#: showtime/widgets/window.py:1207
 msgid "Screenshot captured"
 msgstr "Zachytená snímka obrazovky"
 
-#: showtime/widgets/window.py:1097
+#: showtime/widgets/window.py:1209
 msgid "Show in Files"
 msgstr "Zobraziť v aplikácii Súbory"
 
@@ -188,16 +193,16 @@ msgid "Playback Speed"
 msgstr "Rýchlosť prehrávania"
 
 # tooltip
-#: showtime/gtk/options.blp:107
+#: showtime/gtk/options.blp:108
 msgid "Rotate Left"
 msgstr "Otočí doľava"
 
 # tooltip
-#: showtime/gtk/options.blp:118
+#: showtime/gtk/options.blp:119
 msgid "Rotate Right"
 msgstr "Otočí doprava"
 
-#: showtime/gtk/options.blp:128
+#: showtime/gtk/options.blp:129
 msgid "Playback Options"
 msgstr "Možnosti prehrávania"
 
@@ -241,7 +246,7 @@ msgstr "Zvýšiť hlasitosť"
 msgid "Decrease Volume"
 msgstr "Znížiť hlasitosť"
 
-#: showtime/gtk/shortcuts-dialog.blp:58 showtime/gtk/sound-options.blp:24
+#: showtime/gtk/shortcuts-dialog.blp:58 showtime/gtk/sound-options.blp:25
 msgid "Mute/Unmute"
 msgstr "Stlmiť/zrušiť stlmenie"
 
@@ -249,13 +254,13 @@ msgstr "Stlmiť/zrušiť stlmenie"
 msgid "View"
 msgstr "Zobraziť"
 
-#: showtime/gtk/shortcuts-dialog.blp:67 showtime/gtk/window.blp:449
+#: showtime/gtk/shortcuts-dialog.blp:67 showtime/gtk/window.blp:450
 msgid "Toggle Fullscreen"
 msgstr "Prepnúť režim na celú obrazovku"
 
 #: showtime/gtk/shortcuts-dialog.blp:72
 msgid "Exit Fullscreen"
-msgstr "Skončiť režim na celú obrazovku"
+msgstr "Ukončiť režim na celú obrazovku"
 
 #: showtime/gtk/shortcuts-dialog.blp:78
 msgid "Playback"
@@ -265,15 +270,23 @@ msgstr "Prehrávanie"
 msgid "Play/Pause"
 msgstr "Prehrať/pozastaviť"
 
-#: showtime/gtk/shortcuts-dialog.blp:86 showtime/gtk/window.blp:142
+#: showtime/gtk/shortcuts-dialog.blp:86 showtime/gtk/window.blp:147
 msgid "Go Back 10 Seconds"
 msgstr "Prejsť o 10 sekúnd dozadu"
 
-#: showtime/gtk/shortcuts-dialog.blp:91 showtime/gtk/window.blp:178
+#: showtime/gtk/shortcuts-dialog.blp:91 showtime/gtk/window.blp:183
 msgid "Go Forward 10 Seconds"
 msgstr "Prejsť o 10 sekúnd dopredu"
 
-#: showtime/gtk/sound-options.blp:48
+#: showtime/gtk/shortcuts-dialog.blp:96
+msgid "Decrease Playback Speed"
+msgstr "Znížiť rýchlosť prehrávania"
+
+#: showtime/gtk/shortcuts-dialog.blp:101
+msgid "Increase Playback Speed"
+msgstr "Zvýšiť rýchlosť prehrávania"
+
+#: showtime/gtk/sound-options.blp:49
 msgid "Adjust Volume"
 msgstr "Upraviť hlasitosť"
 
@@ -299,55 +312,54 @@ msgstr "_Klávesové skratky"
 
 #: showtime/gtk/window.blp:28
 msgid "_About Video Player"
-msgstr "_O aplikácii Prehrávač videa"
+msgstr "_O aplikácii Prehrávač videí"
 
-#: showtime/gtk/window.blp:61
-#| msgid "Video Player"
+#: showtime/gtk/window.blp:57
 msgid "Drop Video to Play"
 msgstr "Pustite sem video na prehratie"
 
-#: showtime/gtk/window.blp:76 showtime/gtk/window.blp:489
+#: showtime/gtk/window.blp:72 showtime/gtk/window.blp:490
 msgid "Main Menu"
 msgstr "Hlavná ponuka"
 
-#: showtime/gtk/window.blp:85
+#: showtime/gtk/window.blp:81
 msgid "Watch Videos"
 msgstr "Sledujte videá"
 
-#: showtime/gtk/window.blp:86
+#: showtime/gtk/window.blp:82
 msgid "Drag and drop videos here"
 msgstr "Pretiahnite a pustite videá sem"
 
-#: showtime/gtk/window.blp:89
+#: showtime/gtk/window.blp:85
 msgid "Open…"
 msgstr "Otvoriť…"
 
-#: showtime/gtk/window.blp:102
+#: showtime/gtk/window.blp:98
 msgid "Unable to Play Video"
 msgstr "Nie je možné prehrať video"
 
-#: showtime/gtk/window.blp:107
+#: showtime/gtk/window.blp:103
 msgid "Missing Plugin"
 msgstr "Chýbajúci zásuvný modul"
 
 # tooltip
-#: showtime/gtk/window.blp:269
+#: showtime/gtk/window.blp:274
 msgid "Toggle Duration/Remaining"
-msgstr "Prepne trvanie/zostatok"
+msgstr "Prepne medzi celkovým trvaním a zostávajúcim časom"
 
-#: showtime/gtk/window.blp:324
+#: showtime/gtk/window.blp:325
 msgid "Resume"
 msgstr "Pokračovať"
 
-#: showtime/gtk/window.blp:364
+#: showtime/gtk/window.blp:365
 msgid "Start Again"
 msgstr "Spustiť znovu"
 
-#: showtime/gtk/window.blp:551
+#: showtime/gtk/window.blp:552
 msgid "Video"
 msgstr "Video"
 
-#: showtime/gtk/window.blp:561
+#: showtime/gtk/window.blp:562
 msgid "Subtitles"
 msgstr "Titulky"
 
