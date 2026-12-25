@@ -125,14 +125,12 @@ def get_subtitle_font_desc() -> str | None:
 
 def get_file_hash_identifier(uri: str) -> str:
     """Create a SHA256 hash using the file path."""
-    if os.getenv('FLATPAK_ID') is None:
+    if os.getenv("FLATPAK_ID") is None:
         return sha256(uri.encode("utf-8")).hexdigest()
 
     current_file = Gio.File.new_for_uri(uri)
     file_path = current_file.query_info(
-        "xattr::document-portal.host-path",
-        Gio.FileQueryInfoFlags.NONE,
-        None
+        "xattr::document-portal.host-path", Gio.FileQueryInfoFlags.NONE, None
     ).get_attribute_as_string("xattr::document-portal.host-path")
 
     return sha256(file_path.encode("utf-8")).hexdigest()

@@ -38,9 +38,9 @@ from showtime.play import (
     MissingPlugin,
     gst_play_setup,
 )
+from showtime.playback_state import MediaInfo, PlaybackState
 from showtime.util.connection import Connection
 from showtime.util.source import SourceId
-from showtime.playback_state import MediaInfo, PlaybackState
 from showtime.utils import (
     get_file_hash_identifier,
     get_subtitle_font_desc,
@@ -207,11 +207,15 @@ class Window(Adw.ApplicationWindow):
 
         self._messenger = Messenger(self.play)
         self._messenger_connections = [
-            Connection("state-changed", self._on_playback_state_changed, self._messenger),
+            Connection(
+                "state-changed", self._on_playback_state_changed, self._messenger
+            ),
             Connection("duration-changed", self._on_duration_changed, self._messenger),
             Connection("position-updated", self._on_position_updated, self._messenger),
             Connection("seek-done", self._on_seek_done, self._messenger),
-            Connection("media-info-updated", self._on_media_info_updated, self._messenger),
+            Connection(
+                "media-info-updated", self._on_media_info_updated, self._messenger
+            ),
             Connection("volume-changed", self._on_volume_changed, self._messenger),
             Connection("end-of-stream", self._on_end_of_stream, self._messenger),
             Connection("warning", self._on_warning, self._messenger),
@@ -1066,13 +1070,13 @@ class Window(Adw.ApplicationWindow):
         self._create_action(
             "decrease-rate",
             lambda *_: self._step_rate(-1),
-            ("bracketleft", "less",),
+            ("bracketleft", "less"),
         )
 
         self._create_action(
             "increase-rate",
             lambda *_: self._step_rate(1),
-            ("bracketright", "greater",),
+            ("bracketright", "greater"),
         )
 
         self._create_action(

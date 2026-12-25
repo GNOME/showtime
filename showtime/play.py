@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: Copyright 2024-2026 kramo
 
-from typing import Any, NamedTuple
 import sys
+from typing import Any, NamedTuple
 
 from gi.repository import (
     Gdk,
@@ -55,6 +55,7 @@ def gst_play_setup(
     pipeline = play.props.pipeline
 
     return paintable, play, pipeline, paintable_sink
+
 
 def _should_missing_plugin_be_ignored(missing_plugin: MissingPlugin) -> bool:
     """Check if a missing plugin should be ignored.
