@@ -39,7 +39,9 @@ template $Window: Adw.ApplicationWindow {
 
   content: Adw.ToastOverlay toast_overlay {
     child: $DragOverlay drag_overlay {
-      styles ["drop-widget"]
+      styles [
+        "drop-widget",
+      ]
 
       drop_target: DropTarget drop_target {
         formats: "GFile";
@@ -50,14 +52,18 @@ template $Window: Adw.ApplicationWindow {
       overlayed: Adw.Bin {
         can-target: false;
 
-        styles ["background"]
+        styles [
+          "background",
+        ]
 
         [child]
         Adw.StatusPage {
           title: _("Drop Video to Play");
           icon-name: "video-x-generic-symbolic";
 
-          styles ["showtime-dragging-area-highlight"]
+          styles [
+            "showtime-dragging-area-highlight",
+          ]
         }
       };
 
