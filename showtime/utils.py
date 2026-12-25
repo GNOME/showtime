@@ -65,13 +65,13 @@ def nanoseconds_to_timestamp(ns: int, *, hours: bool = False) -> str:
         .strftime("%H:%M:%S")
     )
 
-    return (
-        formatted
-        if hours
-        else formatted.lstrip("0:") or "0"
-        if len(stripped := formatted.lstrip("0:") or "0") > SECONDS_ONLY
-        else f"0:{stripped:0>2}"
-    )
+    if hours:
+        return formatted
+    stripped = formatted.lstrip("0:") or "0"
+    if len(stripped) > SECONDS_ONLY:
+        return stripped
+    else:
+        return f"0:{stripped:0>2}"
 
 
 def get_title(media_info: GstPlay.PlayMediaInfo | None) -> str | None:

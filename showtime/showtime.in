@@ -34,9 +34,7 @@ if __name__ == "__main__":
     GLib.set_application_name(_("Video Player"))
     Gtk.Window.set_default_icon_name("@APP_ID@")
 
-    Gio.resources_register(
-        Gio.Resource.load(str(Path(pkgdatadir, "showtime.gresource")))
-    )
+    Gio.resources_register(Gio.Resource.load(str(Path(pkgdatadir, "showtime.gresource"))))
 
     from showtime import main
 
