@@ -22,8 +22,14 @@ workflow:
                $CI_PIPELINE_SOURCE == "web") &&
               $CI_COMMIT_TITLE !~ /^Update.*translation$/
 
+stages:
+  - build
+  - deploy
+  - release
+
 flatpak:
   extends: ".flatpak"
+  stage: build
   variables:
     MANIFEST_PATH: "build-aux/flatpak/org.gnome.Showtime.Devel.json"
     RUNTIME_REPO: "https://nightly.gnome.org/gnome-nightly.flatpakrepo"
@@ -32,5 +38,6 @@ flatpak:
 
 nightly:
   extends: ".publish_nightly"
+  stage: deploy
   dependencies: ["flatpak"]
   needs: ["flatpak"]
