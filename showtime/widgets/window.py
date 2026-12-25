@@ -291,8 +291,10 @@ class Window(Adw.ApplicationWindow):
         """Call to set the allocation, if the widget does not have a layout manager."""
         Adw.ApplicationWindow.do_size_allocate(self, width, height, baseline)
 
-        self.sink.props.window_width = self.get_width() * self.props.scale_factor  # pyright: ignore[reportAttributeAccessIssue]
-        self.sink.props.window_height = self.get_height() * self.props.scale_factor  # pyright: ignore[reportAttributeAccessIssue]
+        window_width = self.get_width() * self.props.scale_factor
+        window_height = self.get_height() * self.props.scale_factor
+        self.sink.props.window_width = window_width  # pyright: ignore[reportAttributeAccessIssue]
+        self.sink.props.window_height = window_height  # pyright: ignore[reportAttributeAccessIssue]
 
     def play_video(self, gfile: Gio.File, autoplay: bool = True) -> None:
         """Start playing the given `GFile`."""
@@ -728,7 +730,10 @@ class Window(Adw.ApplicationWindow):
         if not (app := self.props.application):
             return
 
-        (app.uninhibit_win if paused else app.inhibit_win)(self)  # pyright: ignore[reportAttributeAccessIssue]
+        if paused:
+            app.uninhibit_win(self)  # pyright: ignore[reportAttributeAccessIssue]
+        else:
+            app.inhibit_win(self)  # pyright: ignore[reportAttributeAccessIssue]
 
     def _on_mute_changed(self, *_args) -> None:
         self.play.props.mute = self.playback_state.mute

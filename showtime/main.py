@@ -148,7 +148,9 @@ class Application(Adw.Application):
         if self._mpris is None:
             self._mpris = MPRIS(self)
 
-    def do_open(self, gfiles: Sequence[Gio.File], _n_files: int, _hint: str) -> None:  # pyright: ignore[reportIncompatibleMethodOverride]
+    def do_open(  # pyright: ignore[reportIncompatibleMethodOverride]
+        self, gfiles: Sequence[Gio.File], _n_files: int, _hint: str
+    ) -> None:
         """Open the given files."""
         is_single_file = len(gfiles) == 1
         win = self.win
