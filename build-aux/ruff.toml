@@ -1,0 +1,8 @@
+# Relative paths resolve against the working directory (repo root), not this file.
+
+line-length = 100
+target-version = "py315"
+# showtime/showtime.in: Python launcher template
+extension = { in = "python" }
+# for translations
+builtins = ["_", "ngettext"]
