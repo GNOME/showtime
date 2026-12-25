@@ -16,7 +16,7 @@ from gi.repository import (
     GLib,
     GObject,
     Gst,
-    GstAudio,  # pyright: ignore[reportAttributeAccessIssue]
+    GstAudio,
     GstPbutils,
     GstPlay,  # pyright: ignore[reportAttributeAccessIssue]
     Gtk,
@@ -119,7 +119,7 @@ class Window(Adw.ApplicationWindow):
 
     options: Options = Gtk.Template.Child()
 
-    spinner: Adw.Spinner = Gtk.Template.Child()  # pyright: ignore[reportAttributeAccessIssue]
+    spinner: Adw.Spinner = Gtk.Template.Child()
     restore_breakpoint_bin: Adw.BreakpointBin = Gtk.Template.Child()
     restore_box: Gtk.Box = Gtk.Template.Child()
 

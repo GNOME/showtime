@@ -13,7 +13,7 @@ from gi.repository import (
     Gio,
     GLib,
     GObject,
-    GstAudio,  # pyright: ignore[reportAttributeAccessIssue]
+    GstAudio,
     GstPlay,  # pyright: ignore[reportAttributeAccessIssue]
     Gtk,
 )
@@ -241,7 +241,7 @@ class MPRIS(DBusInterface):
     MEDIA_PLAYER2_PLAYER_IFACE = "org.mpris.MediaPlayer2.Player"
 
     @property
-    def win(self) -> Window | None:  # pyright: ignore[reportAttributeAccessIssue]
+    def win(self) -> Window | None:
         """Get the active application window."""
         return win if isinstance(win := self._app.get_active_window(), Window) else None
 

@@ -8,7 +8,7 @@ from gi.repository import (
     Gdk,
     GObject,
     Gst,
-    GstAudio,  # pyright: ignore[reportAttributeAccessIssue]
+    GstAudio,
     GstPlay,  # pyright: ignore[reportAttributeAccessIssue]
     Gtk,
 )

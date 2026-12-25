@@ -61,7 +61,7 @@ class Options(Adw.Bin):
             self.popover.props.has_arrow = True
             self.popover.props.halign = Gtk.Align.FILL
 
-            self.popover.props.pointing_to = None  # pyright: ignore[reportAttributeAccessIssue]
+            self.popover.props.pointing_to = None
             self.menu_button.props.popover = self.popover
 
             self.popover.disconnect_by_func(closed)

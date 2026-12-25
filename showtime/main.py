@@ -58,13 +58,11 @@ class Application(Adw.Application):
         self.connect("shutdown", self._on_shutdown)
 
     @property
-    def win(self) -> Window | None:  # pyright: ignore[reportAttributeAccessIssue]
+    def win(self) -> Window | None:
         """The currently active window."""
-        return (
-            win if isinstance(win := self.props.active_window, Window) else None  # pyright: ignore[reportAttributeAccessIssue]
-        )
+        return win if isinstance(win := self.props.active_window, Window) else None
 
-    def inhibit_win(self, win: Window) -> None:  # pyright: ignore[reportAttributeAccessIssue]
+    def inhibit_win(self, win: Window) -> None:
         """Try to add an inhibitor associated with `win`.
 
         This will automatically be removed when `win` is closed.
@@ -73,7 +71,7 @@ class Application(Adw.Application):
             win, Gtk.ApplicationInhibitFlags.IDLE, _("Playing a video")
         )
 
-    def uninhibit_win(self, win: Window) -> None:  # pyright: ignore[reportAttributeAccessIssue]
+    def uninhibit_win(self, win: Window) -> None:
         """Remove the inhibitor associated with `win` if one exists."""
         if not (cookie := self.inhibit_cookies.pop(win, 0)):
             return
@@ -122,8 +120,8 @@ class Application(Adw.Application):
     def do_activate(self, gfile: Gio.File | None = None, autoplay: bool = True) -> None:
         """Create a new window, set up MPRIS."""
         win = Window(
-            application=self,  # pyright: ignore[reportAttributeAccessIssue]
-            maximized=state_settings.get_boolean("is-maximized"),  # pyright: ignore[reportAttributeAccessIssue]
+            application=self,
+            maximized=state_settings.get_boolean("is-maximized"),
         )
         state_settings.bind("is-maximized", win, "maximized", Gio.SettingsBindFlags.SET)
 
@@ -188,12 +186,12 @@ class Application(Adw.Application):
             self.inhibit_cookies.pop(win, None)
         win.teardown_playback()
 
-    def _on_window_removed(self, _obj, win: Window) -> None:  # pyright: ignore[reportAttributeAccessIssue]
+    def _on_window_removed(self, _obj, win: Window) -> None:
         self._cleanup_window(win, uninhibit_manually=False)
 
     def _on_shutdown(self, *_args) -> None:
         for win in self.get_windows():
-            if isinstance(win, Window):  # pyright: ignore[reportAttributeAccessIssue]
+            if isinstance(win, Window):
                 self._cleanup_window(win, uninhibit_manually=True)
 
 
