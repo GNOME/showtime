@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: showtime main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/showtime/-/issues\n"
 "POT-Creation-Date: 2026-11-27 12:20+0000\n"
-"PO-Revision-Date: 2026-08-27 20:26+0200\n"
+"PO-Revision-Date: 2026-12-26 16:42+0100\n"
 "Last-Translator: Dušan Kazik <prescott66@gmail.com>\n"
 "Language-Team: Slovak <Slovak>\n"
 "Language: sk\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 1 : (n>=2 && n<=4) ? 2 : 0;\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.6\n"
 
 #: data/org.gnome.Showtime.desktop.in:2
 #: data/org.gnome.Showtime.metainfo.xml.in:6 showtime/gtk/window.blp:37
@@ -63,11 +63,11 @@ msgstr "Aplikácia prehrávajúca video"
 
 #: data/org.gnome.Showtime.gschema.xml.in:12
 msgid "What to show in the end timestamp position"
-msgstr "Čo zobraziť na pozícii koncového časového údaja"
+msgstr "Čo zobraziť na mieste koncového časového údaja"
 
 #: data/org.gnome.Showtime.gschema.xml.in:13
 msgid "E.g. total duration of the video or the amount of time remaining"
-msgstr "Napr. celkovú dobu trvania videa alebo zostávajúci čas"
+msgstr "Napríklad celkové trvanie videa alebo zostávajúci čas"
 
 #: showtime/main.py:82
 msgid "Playing a video"
@@ -260,7 +260,7 @@ msgstr "Prepnúť režim na celú obrazovku"
 
 #: showtime/gtk/shortcuts-dialog.blp:72
 msgid "Exit Fullscreen"
-msgstr "Ukončiť režim na celú obrazovku"
+msgstr "Skončiť režim na celú obrazovku"
 
 #: showtime/gtk/shortcuts-dialog.blp:78
 msgid "Playback"
@@ -312,7 +312,7 @@ msgstr "_Klávesové skratky"
 
 #: showtime/gtk/window.blp:28
 msgid "_About Video Player"
-msgstr "_O aplikácii Prehrávač videí"
+msgstr "_O aplikácii Prehrávač videa"
 
 #: showtime/gtk/window.blp:57
 msgid "Drop Video to Play"
@@ -345,7 +345,7 @@ msgstr "Chýbajúci zásuvný modul"
 # tooltip
 #: showtime/gtk/window.blp:274
 msgid "Toggle Duration/Remaining"
-msgstr "Prepne medzi celkovým trvaním a zostávajúcim časom"
+msgstr "Prepne trvanie/zostatok"
 
 #: showtime/gtk/window.blp:325
 msgid "Resume"
