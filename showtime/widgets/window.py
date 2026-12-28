@@ -321,6 +321,7 @@ class Window(Adw.ApplicationWindow):
 
         logger.debug("Playing video: %s", uri)
 
+        self._seeking_source.remove()
         self.playback_state.media_info = None
         self.stack.props.visible_child = self.video_page
         self.placeholder_stack.props.visible_child = self.error_status_page
