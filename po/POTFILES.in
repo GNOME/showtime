@@ -12,7 +12,7 @@ showtime/widgets/options.py
 showtime/widgets/sound_options.py
 showtime/widgets/window.py
 
-showtime/gtk/options.blp
-showtime/gtk/shortcuts-dialog.blp
-showtime/gtk/sound-options.blp
-showtime/gtk/window.blp
+showtime/resources/ui/options.blp
+showtime/resources/ui/shortcuts-dialog.blp
+showtime/resources/ui/sound-options.blp
+showtime/resources/ui/window.blp
