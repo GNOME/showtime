@@ -654,7 +654,7 @@ class Window(Adw.ApplicationWindow):
             self.set_cursor_from_name("none")
 
     def _set_seek_scale(self, pos: int, dur: int | None) -> None:
-        self.seek_scale.set_value((pos / dur) * SCALE_MULT if dur is not None else 0)
+        self.seek_scale.set_value((pos / dur) * SCALE_MULT if dur else 0)
 
     def do_realize(self) -> None:
         Adw.ApplicationWindow.do_realize(self)
